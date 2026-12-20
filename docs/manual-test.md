@@ -249,7 +249,7 @@ curl -sS -X POST http://localhost:8080/api/transactional \
   -H "Authorization: Bearer $WORKER_KEY" \
   -H "Content-Type: application/json" \
   --data '{
-    "to_override": "craig.mccaskill@gmail.com",
+    "to_override": "you@yourdomain.com",
     "subject_line": "to_override test",
     "message": "Sent via to_override field"
   }'
@@ -319,7 +319,7 @@ api_key = "${env.RESEND_API_KEY}"
 
 Expected `submission_sent` log line: `transport_message_id` populated from Resend's response `id` field (UUID shape).
 
-**Validated 2026-05-24 against `craigmccaskill.com` via Resend.** Live send returned HTTP 200 with `transport_message_id` UUID; received message at `craig.mccaskill@gmail.com` showed `dkim=pass header.s=resend` and `spf=pass` (Resend's underlying SES IP). NFR3 sentinel-key check passed: a deliberately wrong key returned HTTP 502 with `error: "transport: API key is invalid (class=terminal status=401)"`, and the sentinel string did not appear in captured logs.
+**Validated 2026-05-24 against `craigmccaskill.com` via Resend.** Live send returned HTTP 200 with `transport_message_id` UUID; received message at `you@yourdomain.com` showed `dkim=pass header.s=resend` and `spf=pass` (Resend's underlying SES IP). NFR3 sentinel-key check passed: a deliberately wrong key returned HTTP 502 with `error: "transport: API key is invalid (class=terminal status=401)"`, and the sentinel string did not appear in captured logs.
 
 ### Mailgun
 
@@ -410,7 +410,7 @@ require_tls     = true
 tls_cert        = "/tmp/posthorn-cert.pem"
 tls_key         = "/tmp/posthorn-key.pem"
 auth_required   = "smtp-auth"
-allowed_senders = ["*@craigmccaskill.com"]
+allowed_senders = ["*@yourdomain.com"]
 max_recipients_per_session = 5
 max_message_size = "1MB"
 
@@ -445,8 +445,8 @@ You should see the log line `smtp_listener registered listen=127.0.0.1:2525`.
 swaks --server 127.0.0.1:2525 \
   --tls --tls-verify=no \
   --auth-user testapp --auth-password "$SMTP_USER_PASSWORD" \
-  --from "infra@craigmccaskill.com" \
-  --to "craig.mccaskill@gmail.com" \
+  --from "infra@yourdomain.com" \
+  --to "you@yourdomain.com" \
   --header "Subject: SMTP ingress test" \
   --body "Sent through Posthorn's SMTP listener."
 ```
@@ -469,19 +469,19 @@ smtp_session_close      reason=quit
 # Sender not in allowlist → 550
 swaks --server 127.0.0.1:2525 --tls --tls-verify=no \
   --auth-user testapp --auth-password "$SMTP_USER_PASSWORD" \
-  --from "intruder@evil.com" --to "craig.mccaskill@gmail.com" \
+  --from "intruder@evil.com" --to "you@yourdomain.com" \
   --header "Subject: x" --body "x" 2>&1 | grep "550"
 
 # Wrong password → 535
 swaks --server 127.0.0.1:2525 --tls --tls-verify=no \
   --auth-user testapp --auth-password "wrong" \
-  --from "infra@craigmccaskill.com" --to "craig.mccaskill@gmail.com" \
+  --from "infra@yourdomain.com" --to "you@yourdomain.com" \
   --header "Subject: x" --body "x" 2>&1 | grep "535"
 
 # AUTH attempt before STARTTLS → 530
 swaks --server 127.0.0.1:2525 \
   --auth-user testapp --auth-password "$SMTP_USER_PASSWORD" \
-  --from "infra@craigmccaskill.com" --to "craig.mccaskill@gmail.com" \
+  --from "infra@yourdomain.com" --to "you@yourdomain.com" \
   --header "Subject: x" --body "x" 2>&1 | grep "530"
 ```
 
