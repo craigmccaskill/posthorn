@@ -108,7 +108,7 @@ VERSION_ID=$(gh api /users/craigmccaskill/packages/container/posthorn/versions \
 gh api --method DELETE /users/craigmccaskill/packages/container/posthorn/versions/$VERSION_ID
 ```
 
-## 6. Update CLAUDE.md status pointer
+## 6. Update AGENTS.md status pointer
 
 Move "Current task" to: "v1.0.0 shipped on 2026-05-XX. Open: v1.1 planning."
 
