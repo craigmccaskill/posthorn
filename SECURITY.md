@@ -15,8 +15,6 @@ When the next minor or major release ships, the previous stable line moves to pa
 
 Use GitHub's [private vulnerability reporting](https://github.com/craigmccaskill/posthorn/security/advisories/new) — the "Report a vulnerability" button under the Security tab. That creates a private channel between you and the maintainer.
 
-If for some reason that isn't available to you, email **craig.mccaskill+posthorn-security@gmail.com** instead.
-
 ### What to include
 
 - A clear description of the issue and the impact you observed (or believe is achievable)
