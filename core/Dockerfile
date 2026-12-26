@@ -11,7 +11,7 @@
 # upstream can't silently change what we build from. Dependabot keeps
 # the digests fresh (.github/dependabot.yml); the tag comment is for
 # humans.
-FROM golang:1.27.2-alpine@sha256:f92b6ef800e499660581efdabdf25d9d817a9d124eaf900924f0504e7e27e12d AS builder
+FROM golang:1.27.5-alpine@sha256:8a75a689dd0c842764e6df05ff6d8a06fd2c2824f3668352f747bef28e6b39fa AS builder
 
 ARG VERSION=dev
 ARG TARGETOS=linux
