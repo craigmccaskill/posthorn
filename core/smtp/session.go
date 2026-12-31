@@ -640,21 +640,25 @@ func extractEnvelopeAddress(arg, prefix string) string {
 
 // matchesAllowlist returns true if addr matches one of the entries. An
 // entry can be an exact address ("noreply@example.com") or a domain
-// wildcard ("*@example.com"). Star ("*") matches anything.
+// wildcard ("*@example.com"). Star ("*") matches anything. Domains match
+// in any letter case, local parts only exactly (RFC 5321 §2.4).
 func matchesAllowlist(addr string, allowlist []string) bool {
+	local, domain, hasDomain := strings.Cut(addr, "@")
 	for _, entry := range allowlist {
-		if entry == "*" {
+		if entry == "*" || entry == addr {
 			return true
 		}
-		if entry == addr {
+		entryLocal, entryDomain, ok := strings.Cut(entry, "@")
+		if ok && hasDomain && (entryLocal == "*" || entryLocal == local) && equalDomain(entryDomain, domain) {
 			return true
-		}
-		if strings.HasPrefix(entry, "*@") {
-			domain := entry[2:]
-			if at := strings.IndexByte(addr, '@'); at >= 0 && addr[at+1:] == domain {
-				return true
-			}
 		}
 	}
 	return false
+}
+
+// equalDomain compares two domains, ignoring ASCII letter case. The length
+// check rules out non-ASCII letters that EqualFold treats as ASCII ones,
+// such as "ſ" (U+017F) for "s".
+func equalDomain(a, b string) bool {
+	return len(a) == len(b) && strings.EqualFold(a, b)
 }
