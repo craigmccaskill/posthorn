@@ -751,6 +751,19 @@ func TestMatchesAllowlist(t *testing.T) {
 		{"a@example.com", []string{"*@other.com"}, false},
 		{"a@example.com", []string{"*"}, true},
 		{"a@example.com", []string{"*@other.com", "*@example.com"}, true},
+		// Domains match in any letter case.
+		{"a@Example.COM", []string{"*@example.com"}, true},
+		{"a@example.com", []string{"*@Example.COM"}, true},
+		{"a@Example.COM", []string{"a@example.com"}, true},
+		{"a@example.com", []string{"a@Example.COM"}, true},
+		{"a@Other.com", []string{"*@example.com", "a@example.com"}, false},
+		{"a@sub.Example.com", []string{"*@example.com"}, false},
+		// Local parts match exactly.
+		{"A@example.com", []string{"a@example.com"}, false},
+		{"a@example.com", []string{"A@Example.com"}, false},
+		// Letters that only fold to ASCII are a different domain.
+		{"a@\u017fub.example.com", []string{"*@sub.example.com"}, false},
+		{"a", []string{"a@example.com", "*@example.com"}, false},
 	}
 	for _, tt := range tests {
 		got := matchesAllowlist(tt.addr, tt.allowlist)

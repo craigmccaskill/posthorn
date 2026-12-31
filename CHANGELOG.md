@@ -23,6 +23,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - A shutdown signal that arrived before the SMTP listener had bound its socket could leave the process waiting on a listener nothing would close.
+- The SMTP listener's `allowed_senders` and `allowed_recipients` compared domains case-sensitively, so `foo@Example.com` was rejected by a `*@example.com` entry. Domains now match in any letter case; local parts still match exactly. ([#54](https://github.com/craigmccaskill/posthorn/issues/54))
 
 ## [2.0.1] — 2026-09-29
 

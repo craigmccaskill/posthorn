@@ -256,9 +256,9 @@ Block D adds SMTP ingress — the strategic feature that completes the gateway t
 
 **FR63.** The SMTP listener **must** require either SMTP AUTH (PLAIN or LOGIN) or client-cert authentication. Unauthenticated connections **must** be rejected after EHLO/HELO but before MAIL FROM with SMTP code `530`. The required mode is selected via `smtp_listener.auth_required = "smtp-auth" | "client-cert" | "either"`.
 
-**FR64.** The SMTP listener **must** enforce a sender allowlist via `smtp_listener.allowed_senders` (list of email addresses or `*@domain.com` wildcards). MAIL FROM values not matching the allowlist **must** be rejected with `550 5.7.1 Sender not authorized`.
+**FR64.** The SMTP listener **must** enforce a sender allowlist via `smtp_listener.allowed_senders` (list of email addresses or `*@domain.com` wildcards). MAIL FROM values not matching the allowlist **must** be rejected with `550 5.7.1 Sender not authorized`. **2026-12-31 amendment ([#54](https://github.com/craigmccaskill/posthorn/issues/54)):** domains **must** match regardless of ASCII letter case; local parts **must** match exactly (RFC 5321 §2.4).
 
-**FR65.** The SMTP listener **must** enforce open-relay prevention via either `smtp_listener.allowed_recipients` (allowlist; same wildcard syntax as FR64) or `smtp_listener.max_recipients_per_session` (numeric cap, default 10). One of the two **must** be configured at parse time. RCPT TO values exceeding either bound are rejected with `550 5.7.1 Recipient not authorized` or `452 4.5.3 Too many recipients`.
+**FR65.** The SMTP listener **must** enforce open-relay prevention via either `smtp_listener.allowed_recipients` (allowlist; same wildcard syntax and matching as FR64) or `smtp_listener.max_recipients_per_session` (numeric cap, default 10). One of the two **must** be configured at parse time. RCPT TO values exceeding either bound are rejected with `550 5.7.1 Recipient not authorized` or `452 4.5.3 Too many recipients`.
 
 **FR66.** The SMTP listener **must** enforce a maximum message size via `smtp_listener.max_message_size` (default 1MB). DATA blobs exceeding the size limit are rejected with `552 5.3.4 Message too big`.
 

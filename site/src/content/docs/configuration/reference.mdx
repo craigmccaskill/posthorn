@@ -291,7 +291,7 @@ Optional inbound SMTP ingress. When this block is present, `posthorn serve` star
 
 | Field | Type | Required | Default | Description |
 |---|---|---|---|---|
-| `allowed_senders` | `[]string` | yes (non-empty) | — | Exact addresses (`noreply@example.com`) or domain wildcards (`*@example.com`). `MAIL FROM:` outside this list is rejected. |
+| `allowed_senders` | `[]string` | yes (non-empty) | — | Exact addresses (`noreply@example.com`) or domain wildcards (`*@example.com`). Domains match in any letter case, the part before the `@` only exactly. `MAIL FROM:` outside this list is rejected. |
 | `allowed_recipients` | `[]string` | no | unset | Same syntax. When set, only `RCPT TO:` entries matching this list are accepted. When unset, the recipient-count cap below applies. |
 | `max_recipients_per_session` | int | no | `10` | Open-relay-prevention cap. Only applies when `allowed_recipients` is unset. Set to a very large value to effectively disable. |
 
