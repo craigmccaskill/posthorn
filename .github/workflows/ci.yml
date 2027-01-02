@@ -74,6 +74,6 @@ jobs:
           cache-dependency-path: core/go.mod
 
       - name: golangci-lint
-        uses: golangci/golangci-lint-action@v9
+        uses: golangci/golangci-lint-action@v10
         with:
           working-directory: core
